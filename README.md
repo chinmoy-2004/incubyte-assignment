@@ -84,9 +84,11 @@ Application screenshots are included below:
 
 ## My AI Usage
 
-I used **GitHub Copilot in VS Code (Copilot SDK)** as an implementation assistant in this assessment session. I used it to translate the kata requirements into test cases and an API/UI structure, implement the SQLite-backed API and React interface, investigate compiler/test failures, and refine the booking rules against focused regression tests. I reviewed the generated changes, ran the tests and production builds, and checked the dependency audit rather than treating generated code as verified by default.
+I used **GitHub Copilot in VS Code (Copilot SDK)** as an implementation assistant. I supplied the detailed kata specification and explicit constraints for the stack, persistent database, business rules, test-first workflow, AI disclosure, and required deliverables. This kept the task bounded and gave the assistant concrete acceptance criteria instead of an open-ended request to “build an app.”
 
-AI accelerated repetitive setup and let me spend more time on observable behavior: atomic inventory changes, cancellation boundaries, role checks, and preserving booking history. It also surfaced an edge case where deleting an event could erase booking records; I added a failing regression test first, then changed deletion to reject events with booking history. I kept an initial failing-test commit followed by implementation commits so the test-first change is visible. The manually preserved visible conversation for this session is in [`prompts/`](prompts/); this interface did not expose a native full-chat export.
+Copilot drafted the backend acceptance tests before implementing the API, then built the SQLite-backed service and React interface, investigated failures, and validated the result with tests, builds, a dependency audit, and a browser walkthrough. The Git history shows the test-first commit before implementation, followed by a setup fix and documentation; AI-assisted commits include the required co-author trailer.
+
+Using AI accelerated project scaffolding and implementation, while the tests exposed concrete edge cases such as event deletion erasing booking history and concurrent cancellation restoring seats more than once. The assistant added regression coverage and corrected those behaviors. AI output still needs human review: I have not independently audited every generated line, so I will verify the implementation and be prepared to explain its design and trade-offs before submission. The manually preserved visible conversation is in [`prompts/`](prompts/); this interface did not provide a native full-chat export.
 
 ## Assessment prompt record
 
