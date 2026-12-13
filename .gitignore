@@ -1,0 +1,8 @@
+node_modules/
+packages/api/dist/
+packages/web/dist/
+packages/api/data/*.sqlite
+.env
+.env.local
+coverage/
+*.log
