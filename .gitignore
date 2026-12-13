@@ -1,7 +1,7 @@
 node_modules/
 packages/api/dist/
 packages/web/dist/
-packages/api/data/*.sqlite
+packages/api/data/
 .env
 .env.local
 coverage/
