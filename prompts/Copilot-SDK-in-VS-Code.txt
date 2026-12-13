@@ -134,7 +134,7 @@ other repositories or developers will result in immediate rejection. We want to 
 augmented by modern tools.
 
 USER
-do it properly keep every point in mind and Put your AI chat history in a prompts/ folder at the root of your repository, exactly as your tool i want to frame this as a good developer using si very efficintly so at last generate a prompt of our chat history to generat a image
+do it properly keep every point in mind and Put your AI chat history in a prompts/ folder at the root of your repository
 
 ASSISTANT
 I’ll first inspect the workspace and available project files, then build the application in the existing structure (or initialize a fresh project if it’s empty), add tests and setup documentation, and capture this session’s prompt history without inventing tool-export data.
