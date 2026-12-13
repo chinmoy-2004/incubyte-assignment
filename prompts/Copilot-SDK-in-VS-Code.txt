@@ -1,0 +1,161 @@
+Tool: GitHub Copilot in VS Code (Copilot SDK)
+Session: 286d905c-29ab-44c1-83a6-172d73fd9814
+
+This is a manually preserved copy of the visible user and assistant conversation for this assessment session. The chat interface did not provide a native transcript export into the workspace. Tool execution records and system-provided instructions are not part of this visible-message transcript.
+
+USER
+TDD Kata: Event Ticket Booking System
+
+Objective
+The goal of this kata is to design, build, and test a full-stack Event Ticket Booking System. This project
+will test your skills in API development, database management, frontend implementation, testing, and
+modern development workflows, including the use of AI tools.
+
+Core Requirements
+1. Backend API (RESTful)
+You are to build a robust backend API that will serve as the brain of the application.
+• Technology: Choose one of the following: Node.js/TypeScript (with Express/NestJS), Python (with
+Django/FastAPI), or Ruby (with Rails).
+
+• Database: The application must connect to a database (e.g., PostgreSQL, MongoDB, SQLite). An in-
+memory database is not sufficient.
+
+• User Authentication:
+• Users must be able to register and log in.
+• Implement token-based authentication (e.g., JWT) to secure certain API endpoints.
+• API Endpoints:
+• Auth: POST /api/auth/register, POST /api/auth/login
+• Events (Protected):
+• POST /api/events: Add a new event (Admin only).
+• GET /api/events: View a list of all upcoming events.
+• GET /api/events/search: Search for events by name, venue, category, date range, or
+price range.
+• PUT /api/events/:id: Update an event's details (Admin only).
+• DELETE /api/events/:id: Delete an event (Admin only).
+• Bookings (Protected):
+• POST /api/events/:id/book: Book tickets for an event. The request body carries the
+number of tickets, e.g. { "tickets": 2 }, and seats available decrease by that amount.
+• POST /api/events/:id/add-seats: Add seats to an event, e.g. { "seats": 50 } (Admin
+only).
+• GET /api/bookings/me: View the logged-in user's bookings.
+• POST /api/bookings/:id/cancel: Cancel a booking (only the user who made it).
+Each event must have a unique ID, event code, name, venue, category (e.g., concert, conference, sports,
+theatre), date and time, ticket price, and number of seats available.
+
+Business rules:
+• Unique event code: No two events may share an event code. Adding or updating an event with a
+code that already exists must be rejected with a clear error.
+• Ticket count: The number of tickets must be a whole number of at least 1 and must not exceed the
+seats available. Invalid requests must be rejected with a clear error, and seats available must not
+change.
+• No past events: An event whose date and time have already passed cannot be booked.
+• Booking record: Every successful booking must be stored with the user, the event, the number of
+tickets, the total price (ticket price at the time of booking multiplied by the number of tickets), the
+date and time of booking, and a status (confirmed or cancelled).
+• Cancellation: Only the user who made a booking can cancel it, and only before the event starts.
+Cancelling marks the booking as cancelled and returns its tickets to the seats available. A booking
+cannot be cancelled twice.
+2. Frontend Application
+You must build a modern, single-page application (SPA) to interact with your backend API.
+• Technology: You must use HTML5, CSS3, Tailwind, and React.
+• Functionality:
+• User registration and login forms.
+• A dashboard or homepage to display all upcoming events.
+• Functionality to search and filter events.
+• A "Book" button on each event that lets the user choose how many tickets to book. The button
+should be disabled if the event is sold out or has already started.
+• A "My Bookings" page listing the logged-in user's bookings, with a "Cancel" button on bookings
+that can still be cancelled.
+• (For Admin Users) Forms/UI to add, update, and delete events, and to add seats.
+• Design: This is a chance to show your creativity. The application should be visually appealing,
+responsive, and provide a great user experience.
+
+Process & Technical Guidelines
+1. Test-Driven Development (TDD)
+Write tests before implementing functionality. We expect to see a clear "Red-Green-Refactor" pattern in
+your commit history, especially for the backend logic. Aim for high test coverage with meaningful test
+cases.
+
+2. Clean Coding Practices
+Write clean, readable, and maintainable code. Follow SOLID principles and other best practices in
+software design. Your code should be well-documented with meaningful comments and clear naming
+conventions.
+
+3. Git & Version Control
+Use Git for version control. Commit your changes frequently with clear, descriptive messages that
+narrate your development journey.
+
+4. AI Usage Policy (Important)
+We believe AI is a critical tool in the modern software development lifecycle. You are encouraged and
+expected to use AI tools. However, you must be transparent about it.
+• AI Co-authorship: For every commit where you used an AI tool (for generating boilerplate, writing
+tests, debugging, etc.), you must add the AI as a co-author.
+
+How to add a co-author: At the end of your commit message, add two empty lines, followed by the co-
+author trailer.
+
+git commit -m "feat: Implement user registration endpoint
+Used an AI assistant to generate the initial boilerplate for the
+controller and service, then manually added validation logic.
+
+Co-authored-by: AI Tool Name <AI@users.noreply.github.com>"
+
+• README Documentation: Your README.md file must include a detailed section titled "My AI Usage". In this
+section, you must describe:
+• Which AI tools you used (e.g., GitHub Copilot, ChatGPT, Gemini, etc.).
+• How you used them (e.g., "I used Gemini to brainstorm API endpoint structures," or "I asked
+Copilot to generate unit tests for my service layer").
+• Your reflection on how AI impacted your workflow.
+• Interview Discussion: Be prepared to discuss your AI usage in detail during the interview. We are
+interested in how you leverage these tools effectively and responsibly.
+
+Deliverables
+• A public Git repository link or Git bundle link (refer to "How to submit your assessment")
+• A comprehensive README.md file that includes:
+• A clear explanation of the project.
+• Detailed instructions on how to set up and run the project locally (both backend and frontend).
+• Screenshots of your final application in action.
+• The mandatory "My AI Usage" section.
+• A test report showing the results of your test suite.
+• Put your AI chat history in a prompts/ folder at the root of your repository, exactly as your tool
+exports or saves it (for example .md, .json, .jsonl or .txt files), or as public share links. Include every
+session you used on this assessment. Do not summarise, edit or convert it; summarised or edited
+history may lead to immediate rejection. You may redact credentials, personal information and local
+
+file paths. If a tool cannot export or store its history, paste a complete copy of each conversation
+into a file in prompts/ and name the tool.
+• (Optional, Brownie Points) A link to the deployed, live application on a platform like Vercel, Netlify,
+Heroku, or AWS.
+Fresh submission: Start a new repository for this kata. Its first commit must be dated after you received
+this assessment. Repositories reused or adapted from an earlier Incubyte assessment, for example the
+Sweet Shop or Car Dealership katas, will be rejected.
+Note: Plagiarism is strictly forbidden. While we encourage AI assistance, submitting code copied from
+other repositories or developers will result in immediate rejection. We want to see your work,
+augmented by modern tools.
+
+USER
+do it properly keep every point in mind and Put your AI chat history in a prompts/ folder at the root of your repository, exactly as your tool i want to frame this as a good developer using si very efficintly so at last generate a prompt of our chat history to generat a image
+
+ASSISTANT
+I’ll first inspect the workspace and available project files, then build the application in the existing structure (or initialize a fresh project if it’s empty), add tests and setup documentation, and capture this session’s prompt history without inventing tool-export data.
+
+ASSISTANT
+The workspace is empty, so there’s no existing application or user code to preserve. I’m choosing a TypeScript/Express + file-backed SQLite API and a React/Vite/Tailwind SPA; I’ll establish backend tests first so the booking and inventory rules are verified before implementation.
+
+ASSISTANT
+The first commit now contains the API acceptance tests, and the initial run is red because the API does not exist yet—the intended TDD starting point. I also found a production dependency advisory and updated Zod before implementation; I’m now building the API around persistent SQLite transactions so concurrent bookings cannot oversell seats.
+
+ASSISTANT
+The API’s first implementation is green across 11 acceptance cases, and its production dependencies currently show no advisories. I’m adding the responsive React UI next, including authenticated discovery/search, booking management, and organizer tools; I’ll return to the backend for edge cases after the UI is in place.
+
+ASSISTANT
+The frontend now builds, and I expanded the TDD suite with cancellation-after-start, duplicate-code-on-update, and booking-history preservation. The new deletion case exposed a real data-loss bug (deleting an event erased its bookings); I’m correcting that before packaging the run instructions and demo setup.
+
+ASSISTANT
+All 14 backend tests now pass, both workspaces build, and the full npm audit is clean. The SPA now exposes the API’s date and min/max price filters as well as keyword/category search; I’m moving to an end-to-end local run now to verify the seeded admin and actual screens before I write the final handoff assets.
+
+ASSISTANT
+The local app now runs end-to-end: I signed in as the seeded admin, exercised create/edit/add-seat UI flows, booked tickets, and captured the discovery and bookings screens. I also tightened cancellation/deletion to use SQLite write transactions, added a disk-reopen persistence check, and I’m doing the final full verification and repository cleanup now.
+
+ASSISTANT
+I found one setup issue while reviewing the launch path: npm runs workspace scripts from `packages/api`, while the setup guide places `.env` at the repository root. I’m fixing the API and seed script to load that root-level file explicitly, then I’ll re-run the checks and test the documented startup flow.
