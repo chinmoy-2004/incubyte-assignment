@@ -94,6 +94,4 @@ Using AI accelerated project scaffolding and implementation, while the tests exp
 
 The assignment requested that assessment chat history be retained in `prompts/`. See the file there for this session's visible prompt transcript and the separate image-generation prompt.
 
-## Image-generation prompt
 
-An image-generation prompt based on the brief and this project is provided at [`prompts/image-generation-prompt.md`](prompts/image-generation-prompt.md). It describes a polished product hero image for Crowd; it is not represented as a screenshot of a generated image.
