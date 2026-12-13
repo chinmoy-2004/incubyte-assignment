@@ -6,3 +6,4 @@ packages/api/data/
 .env.local
 coverage/
 *.log
+*.tsbuildinfo
